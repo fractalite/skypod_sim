@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>skypod_160_description</name>
+  <version>0.1.0</version>
+  <description>URDF description and meshes for SkyPod Gen-1 airship</description>
+  
+  <maintainer email="contact@airshiplabs.org">Airship Labs</maintainer>
+  <license>MIT</license>
+  
+  <buildtool_depend>catkin</buildtool_depend>
+  
+  <depend>urdf</depend>
+  <depend>xacro</depend>
+  
+  <export>
+  </export>
+</package>

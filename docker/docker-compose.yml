@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  sim:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: skypod_sim
+    privileged: true
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_MASTER_URI=http://localhost:11311
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ..:/root/catkin_ws/src/skypod_sim:rw
+      - skypod_sim_build:/root/catkin_ws/build
+      - skypod_sim_devel:/root/catkin_ws/devel
+    stdin_open: true
+    tty: true
+    command: /bin/bash
+
+volumes:
+  skypod_sim_build:
+  skypod_sim_devel:

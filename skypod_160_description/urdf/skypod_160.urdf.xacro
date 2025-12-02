@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="skypod_160">
+
+  <!-- ===== PARAMETERS ===== -->
+  
+  <!-- Envelope specs (from calculations) -->
+  <xacro:property name="envelope_length" value="13.1"/>
+  <xacro:property name="envelope_diameter" value="4.8"/>
+  <xacro:property name="envelope_mass" value="25.0"/>  <!-- kg -->
+  <xacro:property name="envelope_volume" value="160.0"/>  <!-- m³ -->
+  
+  <!-- Gondola specs -->
+  <xacro:property name="gondola_length" value="2.0"/>
+  <xacro:property name="gondola_width" value="0.9"/>
+  <xacro:property name="gondola_height" value="1.2"/>
+  <xacro:property name="gondola_mass" value="86.0"/>  <!-- kg (Part 103 compliant) -->
+  
+  <!-- CG location (from FreeCAD model) -->
+  <xacro:property name="gondola_cg_x" value="0.9"/>  <!-- Pilot station -->
+  <xacro:property name="gondola_cg_z" value="0.4"/>  <!-- Above floor -->
+  
+  <!-- Suspension geometry -->
+  <xacro:property name="suspension_height" value="3.0"/>  <!-- m below envelope -->
+  
+  <!-- Physical constants -->
+  <xacro:property name="pi" value="3.14159265359"/>
+  <xacro:property name="deg_to_rad" value="0.0174533"/>
+  
+  <!-- ===== ENVELOPE ===== -->
+  <link name="envelope">
+    <visual>
+      <geometry>
+        <sphere radius="${envelope_diameter/2}"/>
+      </geometry>
+      <material name="envelope_beige">
+        <color rgba="0.9 0.85 0.7 0.8"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="${envelope_diameter/2}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="${envelope_mass}"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia 
+        ixx="${envelope_mass * envelope_diameter * envelope_diameter / 10}"
+        iyy="${envelope_mass * envelope_length * envelope_length / 10}"
+        izz="${envelope_mass * envelope_diameter * envelope_diameter / 10}"
+        ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  
+  <!-- ===== GONDOLA ===== -->
+  <link name="gondola">
+    <visual>
+      <geometry>
+        <box size="${gondola_length} ${gondola_width} ${gondola_height}"/>
+      </geometry>
+      <material name="gondola_gray">
+        <color rgba="0.7 0.7 0.7 0.9"/>
+      </material>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="${gondola_length} ${gondola_width} ${gondola_height}"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="${gondola_mass}"/>
+      <origin xyz="${gondola_cg_x} 0 ${gondola_cg_z}" rpy="0 0 0"/>
+      <inertia 
+        ixx="${gondola_mass * (gondola_width*gondola_width + gondola_height*gondola_height) / 12}"
+        iyy="${gondola_mass * (gondola_length*gondola_length + gondola_height*gondola_height) / 12}"
+        izz="${gondola_mass * (gondola_length*gondola_length + gondola_width*gondola_width) / 12}"
+        ixy="0" ixz="0" iyz="0"/>
+    </inertial>
+  </link>
+  
+  <joint name="envelope_to_gondola" type="fixed">
+    <parent link="envelope"/>
+    <child link="gondola"/>
+    <origin xyz="0 0 ${-suspension_height}" rpy="0 0 0"/>
+  </joint>
+  
+  <!-- ===== GAZEBO PLUGINS ===== -->
+  <gazebo>
+    <!-- Basic buoyancy plugin (simplified for now) -->
+    <plugin name="buoyancy_plugin" filename="libgazebo_ros_buoyancy.so">
+      <robotNamespace>/skypod_160</robotNamespace>
+      <link_name>envelope</link_name>
+      <buoyancy_force>${(envelope_mass + gondola_mass) * 9.81 * 0.97}</buoyancy_force>
+    </plugin>
+  </gazebo>
+  
+  <gazebo reference="envelope">
+    <material>Gazebo/Beige</material>
+  </gazebo>
+  
+  <gazebo reference="gondola">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+</robot>

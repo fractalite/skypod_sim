@@ -1,0 +1,35 @@
+# ROS / Catkin
+build/
+devel/
+install/
+.catkin_workspace
+*.pyc
+__pycache__/
+
+# Gazebo
+*.log
+.gazebo/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+*.egg-info/
+dist/
+*.egg
+
+# Test outputs
+test_matrix/results/
+guardian_lab/logs/
+/tmp/guardian_summary_*.json
+
+# Docker
+.docker/
+
+# OS
+.DS_Store
+Thumbs.db

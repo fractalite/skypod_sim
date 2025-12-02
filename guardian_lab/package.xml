@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>guardian_lab</name>
+  <version>0.1.0</version>
+  <description>Guardian safety monitoring system for SkyPod</description>
+  
+  <maintainer email="contact@airshiplabs.org">Airship Labs</maintainer>
+  <license>MIT</license>
+  
+  <buildtool_depend>catkin</buildtool_depend>
+  
+  <depend>rospy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  
+  <export>
+  </export>
+</package>
